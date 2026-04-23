@@ -217,64 +217,38 @@ class __StringFormatter:
         self.input_string = input_string
 
     def __uppercase_first_char(self, regex_match):
-        return regex_match.group(0).upper()
+        pass
 
     def __remove_duplicates(self, regex_match):
-        return regex_match.group(1)[0]
+        pass
 
     def __uppercase_first_letter_after_sign(self, regex_match):
-        match = regex_match.group(1)
-        return match[:-1] + match[2].upper()
+        pass
 
     def __ensure_right_space_only(self, regex_match):
-        return regex_match.group(1).strip() + ' '
+        pass
 
     def __ensure_left_space_only(self, regex_match):
-        return ' ' + regex_match.group(1).strip()
+        pass
 
     def __ensure_spaces_around(self, regex_match):
-        return ' ' + regex_match.group(1).strip() + ' '
+        pass
 
     def __remove_internal_spaces(self, regex_match):
-        return regex_match.group(1).strip()
+        pass
 
     def __fix_saxon_genitive(self, regex_match):
-        return regex_match.group(1).replace(' ', '') + ' '
+        pass
 
     # generates a placeholder to inject temporary into the string, it will be replaced with the original
     # value at the end of the process
     @staticmethod
     def __placeholder_key():
-        return '$' + uuid4().hex + '$'
+        pass
 
     def format(self) -> str:
         # map of temporary placeholders
-        placeholders = {}
-        out = self.input_string
-
-        # looks for url or email and updates placeholders map with found values
-        placeholders.update({self.__placeholder_key(): m[0] for m in URLS_RE.findall(out)})
-        placeholders.update({self.__placeholder_key(): m for m in EMAILS_RE.findall(out)})
-
-        # replace original value with the placeholder key
-        for p in placeholders:
-            out = out.replace(placeholders[p], p, 1)
-
-        out = PRETTIFY_RE['UPPERCASE_FIRST_LETTER'].sub(self.__uppercase_first_char, out)
-        out = PRETTIFY_RE['DUPLICATES'].sub(self.__remove_duplicates, out)
-        out = PRETTIFY_RE['RIGHT_SPACE'].sub(self.__ensure_right_space_only, out)
-        out = PRETTIFY_RE['LEFT_SPACE'].sub(self.__ensure_left_space_only, out)
-        out = PRETTIFY_RE['SPACES_AROUND'].sub(self.__ensure_spaces_around, out)
-        out = PRETTIFY_RE['SPACES_INSIDE'].sub(self.__remove_internal_spaces, out)
-        out = PRETTIFY_RE['UPPERCASE_AFTER_SIGN'].sub(self.__uppercase_first_letter_after_sign, out)
-        out = PRETTIFY_RE['SAXON_GENITIVE'].sub(self.__fix_saxon_genitive, out)
-        out = out.strip()
-
-        # restore placeholder keys with their associated original value
-        for p in placeholders:
-            out = out.replace(p, placeholders[p], 1)
-
-        return out
+        pass
 
 
 # PUBLIC API
